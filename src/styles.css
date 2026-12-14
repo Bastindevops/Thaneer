@@ -1,0 +1,77 @@
+/* ==========================================================================
+   Thaneer Flask Rentals - Global CSS Styles
+   ========================================================================== */
+
+/* Google Fonts - Inter & Outfit */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+/* Reset & Box Sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Base Body & HTML Setup */
+html, body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: #f8fafc;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Root Custom Properties for Thaneer Branding */
+:root {
+  --primary: #0d9488;        /* Refreshing Teal / Thaneer Brand Color */
+  --primary-hover: #0f766e;  /* Dark Teal */
+  --primary-light: #ccfbf1;  /* Light Teal Tint */
+  --secondary: #0284c7;      /* Ocean Blue */
+  --dark: #0f172a;           /* Slate 900 */
+  --light-bg: #f8fafc;       /* Slate 50 */
+  --border-color: #e2e8f0;   /* Slate 200 */
+  --text-muted: #64748b;     /* Slate 500 */
+  --error: #ef4444;          /* Red 500 */
+  --radius-lg: 12px;
+  --radius-md: 8px;
+  --transition-fast: 0.2s ease;
+}
+
+/* Focus Outlines for Accessibility */
+input:focus, button:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Helper Utility Classes */
+.text-primary {
+  color: var(--primary);
+}
+
+.font-outfit {
+  font-family: 'Outfit', sans-serif;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
