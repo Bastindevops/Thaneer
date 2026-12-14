@@ -1,0 +1,134 @@
+<div class="login-container">
+  <!-- Left Side: Promotional & Flask Branding -->
+  <div class="promo-section">
+    <div class="overlay"></div>
+    <div class="promo-content">
+      <div class="brand-top">
+        <div class="logo-wrapper">
+          <svg class="flask-logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 3H15V5H9V3Z" fill="#38BDF8"/>
+            <path d="M10 5V8C10 8.55228 9.55228 9 9 9C7.34315 9 6 10.3431 6 12V18C6 20.2091 7.79086 22 10 22H14C16.2091 22 18 20.2091 18 18V12C18 10.3431 16.6569 9 15 9C14.4477 9 14 8.55228 14 8V5H10Z" fill="#0284C7"/>
+            <path d="M10 13C10 12.4477 10.4477 12 11 12H13C13.5523 12 14 12.4477 14 13V15C14 15.5523 13.5523 16 13 16H11C10.4477 16 10 15.5523 10 15V13Z" fill="#38BDF8" opacity="0.8"/>
+            <path d="M12 2C12.5523 2 13 2.44772 13 3V4H11V3C11 2.44772 11.4477 2 12 2Z" fill="#0284C7"/>
+          </svg>
+          <span class="brand-name">thaneer</span>
+        </div>
+        <span class="tagline">FLASK RENTALS</span>
+      </div>
+
+      <div class="promo-main">
+        <h1>Rent Your Bottle,<br>Save the Planet.</h1>
+        <p>Sustainable hydration on the go. High-grade insulated flask rentals for daily commute, travel, and events. Return anywhere, reuse everywhere.</p>
+        
+        <div class="flask-features">
+          <div class="feature-item">
+            <span class="feature-icon">🛡️</span>
+            <div>
+              <strong>Premium Insulated Flasks</strong>
+              <p>24h cold, 12h hot stainless steel</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">🔄</span>
+            <div>
+              <strong>Easy Return & Swap</strong>
+              <p>Drop at any Thaneer kiosk across the city</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="promo-footer">
+        <p>© 2026 Thaneer Flask Rentals Ltd. • Eco-Hydration Network</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Side: Login Form -->
+  <div class="form-section">
+    <div class="form-card">
+      <div class="mobile-logo">
+        <span class="brand-name">thaneer</span>
+        <span class="tagline">FLASK RENTALS</span>
+      </div>
+
+      <div class="form-header">
+        <h2>Welcome Back!</h2>
+        <p>Sign in to manage your flask rentals, pickups & wallet.</p>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <!-- Email Input -->
+        <div class="input-group">
+          <label for="email">Email Address</label>
+          <div class="input-wrapper">
+            <span class="icon">✉️</span>
+            <input 
+              type="email" 
+              id="email" 
+              formControlName="email" 
+              placeholder="name@example.com"
+              [class.error]="isFieldInvalid('email')">
+          </div>
+          @if (isFieldInvalid('email')) {
+            <span class="error-text">Please enter a valid email address</span>
+          }
+        </div>
+
+        <!-- Password Input -->
+        <div class="input-group">
+          <label for="password">Password</label>
+          <div class="input-wrapper">
+            <span class="icon">🔒</span>
+            <input 
+              [type]="showPassword ? 'text' : 'password'" 
+              id="password" 
+              formControlName="password" 
+              placeholder="••••••••"
+              [class.error]="isFieldInvalid('password')">
+            <button type="button" class="toggle-password" (click)="togglePasswordVisibility()">
+              {{ showPassword ? '👁️' : '🙈' }}
+            </button>
+          </div>
+          @if (isFieldInvalid('password')) {
+            <span class="error-text">Password must be at least 6 characters long</span>
+          }
+        </div>
+
+        <div class="form-options">
+          <label class="remember-me">
+            <input type="checkbox" formControlName="rememberMe">
+            <span>Remember me</span>
+          </label>
+          <a href="#" class="forgot-link">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="submit-btn" [disabled]="loginForm.invalid || isLoading">
+          @if (isLoading) {
+            <span class="spinner"></span> Logging in...
+          } @else {
+            Sign In
+          }
+        </button>
+
+        <div class="divider">
+          <span>Or continue with</span>
+        </div>
+
+        <div class="social-buttons">
+          <button type="button" class="social-btn">
+            <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" width="18"> Google
+          </button>
+          <button type="button" class="social-btn">
+            <img src="https://www.svgrepo.com/show/448234/apple.svg" alt="Apple" width="18"> Apple
+          </button>
+        </div>
+      </form>
+
+      <div class="form-footer">
+        <p>Don't have an account? <a href="#" class="signup-link">Sign up</a></p>
+        <p class="support-text">Need help? <a href="#">Contact Support</a></p>
+      </div>
+    </div>
+  </div>
+</div>
