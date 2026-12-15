@@ -1,9 +1,10 @@
-node_modules
-dist
-.git
-.angular
-.dockerignore
-Dockerfile
+node_modules/
+.angular/
+dist/
+.git/
+.gitignore
 Jenkinsfile
-README.md
+Dockerfile
+.dockerignore
 npm-debug.log
+yarn-error.log
